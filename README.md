@@ -75,3 +75,16 @@ To evaluate an existing notebook run, point `--out` to its checkpoint directory.
 | `hrl/rollout.py` | End-to-end policy evaluation |
 
 To adapt the chain to another simulated task, define its skill observations, actions, rewards, success conditions, and reset-state handling in the environment. Set the new order and training settings in `hrl/checkpoints.py` and `hrl/chain.py`, then add the corresponding rollout transitions in `hrl/rollout.py`.
+
+## Citation
+
+Madeleine Nouri, Gelareh Mohammadi, and Francisco Cruz. Demonstration-Free Skill Composition for Navigation and Manipulation. *Proceedings of the Australasian Conference on Robotics and Automation (ACRA)*, 2026.
+
+```bibtex
+@inproceedings{nouri2026demonstrationfree,
+  author    = {Nouri, Madeleine and Mohammadi, Gelareh and Cruz, Francisco},
+  title     = {Demonstration-Free Skill Composition for Navigation and Manipulation},
+  booktitle = {Proceedings of the Australasian Conference on Robotics and Automation (ACRA)},
+  year      = {2026}
+}
+```
