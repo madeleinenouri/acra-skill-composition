@@ -30,13 +30,13 @@
     main {
       max-width: 68rem;
       margin: 0 auto;
-      padding: clamp(2.75rem, 7vw, 5.75rem) clamp(1.25rem, 5vw, 3.5rem);
+      padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 3.5rem);
     }
 
     .venue {
-      margin: 0 0 1rem;
+      margin: 0 0 0.75rem;
       color: var(--accent);
-      font-size: 0.9rem;
+      font-size: 0.875rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -51,14 +51,19 @@
     h1 {
       max-width: 17em;
       margin: 0;
-      font-size: clamp(2.3rem, 5.8vw, 4.55rem);
+      font-size: clamp(1.85rem, 4.2vw, 3rem);
       letter-spacing: -0.04em;
       overflow-wrap: break-word;
       text-wrap: balance;
     }
 
+    h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.6vw, 1.65rem);
+    }
+
     .authors {
-      margin: 1.25rem 0 0;
+      margin: 1rem 0 0;
       font-weight: 600;
     }
 
@@ -66,7 +71,6 @@
       max-width: 43rem;
       margin: 0.7rem 0 1.6rem;
       color: var(--muted);
-      font-size: 1.1rem;
     }
 
     .actions {
@@ -81,6 +85,7 @@
       border: 1px solid var(--accent);
       border-radius: 0.4rem;
       color: var(--accent);
+      font-size: 0.875rem;
       font-weight: 650;
       text-decoration: none;
     }
@@ -98,7 +103,8 @@
       background: var(--accent-dark);
     }
 
-    .button:focus-visible {
+    .button:focus-visible,
+    .playback-speed select:focus-visible {
       outline: 2px solid var(--accent-dark);
       outline-offset: 4px;
     }
@@ -122,6 +128,62 @@
       font-size: 0.9rem;
     }
 
+    .rollouts {
+      margin-top: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    .rollouts-header,
+    .playback-speed {
+      display: flex;
+      align-items: center;
+    }
+
+    .rollouts-header {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .playback-speed {
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .playback-speed select {
+      appearance: none;
+      padding: 0.35rem 1.65rem 0.35rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 0.4rem;
+      background:
+        linear-gradient(45deg, transparent 50%, var(--accent) 50%) right 0.85rem center / 0.3rem 0.3rem no-repeat,
+        linear-gradient(135deg, var(--accent) 50%, transparent 50%) right 0.55rem center / 0.3rem 0.3rem no-repeat,
+        white;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .rollout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .rollout-grid figure {
+      min-width: 0;
+      margin: 0;
+    }
+
+    .rollout-grid video {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 0.4rem;
+      background: var(--ink);
+    }
+
     .experiments {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -132,11 +194,6 @@
     .experiments section {
       padding-top: 1.15rem;
       border-top: 1px solid var(--line);
-    }
-
-    .experiments h2 {
-      margin: 0;
-      font-size: clamp(1.65rem, 3vw, 2.1rem);
     }
 
     .experiments p {
@@ -173,6 +230,40 @@
       <figcaption>Reach → Grasp → Lift in robosuite</figcaption>
     </figure>
 
+    <section class="rollouts" aria-labelledby="rollouts-title">
+      <div class="rollouts-header">
+        <h2 id="rollouts-title">Stacking rollouts</h2>
+        <div class="playback-speed">
+          <label for="playback-speed">Playback speed</label>
+          <select id="playback-speed" disabled>
+            <option value="1">1×</option>
+            <option value="1.5" selected>1.5×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+      </div>
+      <div class="rollout-grid">
+        <figure>
+          <video controls playsinline preload="metadata" width="256" height="256" aria-labelledby="grasp-failure">
+            <source src="videos/failed-grasp.mp4" type="video/mp4">
+          </video>
+          <figcaption id="grasp-failure">Failed during grasp</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="metadata" width="256" height="256" aria-labelledby="place-failure">
+            <source src="videos/failed-place.mp4" type="video/mp4">
+          </video>
+          <figcaption id="place-failure">Failed during place</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="metadata" width="256" height="256" aria-labelledby="stacking-success">
+            <source src="videos/successful-stacking.mp4" type="video/mp4">
+          </video>
+          <figcaption id="stacking-success">Successful stacking</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <div class="experiments">
       <section aria-labelledby="navigation">
         <h2 id="navigation">MiniGrid navigation</h2>
@@ -184,5 +275,21 @@
       </section>
     </div>
   </main>
+  <script>
+    const playbackSpeed = document.getElementById("playback-speed");
+    const rolloutVideos = document.querySelectorAll(".rollout-grid video");
+
+    function updatePlaybackSpeed() {
+      const rate = Number(playbackSpeed.value);
+      for (const video of rolloutVideos) {
+        video.defaultPlaybackRate = rate;
+        video.playbackRate = rate;
+      }
+    }
+
+    updatePlaybackSpeed();
+    playbackSpeed.addEventListener("change", updatePlaybackSpeed);
+    playbackSpeed.disabled = false;
+  </script>
 </body>
 </html>
