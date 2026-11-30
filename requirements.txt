@@ -1,0 +1,12 @@
+robosuite==1.5.2
+mujoco==3.6.0
+stable-baselines3==2.7.1
+gymnasium==1.2.3
+numpy==1.26.4
+# robosuite's mink dependency requires NumPy 1.x.
+opencv-python<4.12
+tensorboard>=2.14,<3
+tqdm
+imageio
+# Import dependency of robosuite.wrappers in robosuite 1.5.2.
+h5py
