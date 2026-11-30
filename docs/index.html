@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstration-free reinforcement learning skill composition for MiniGrid navigation and robosuite manipulation.">
+  <title>Demonstration-Free Skill Composition | ACRA 2026</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #14292a;
+      --muted: #465a5c;
+      --accent: #00675a;
+      --accent-dark: #004e44;
+      --canvas: #f3f7f6;
+      --line: #cbd9d6;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+
+    main {
+      max-width: 68rem;
+      margin: 0 auto;
+      padding: clamp(2.75rem, 7vw, 5.75rem) clamp(1.25rem, 5vw, 3.5rem);
+    }
+
+    .venue {
+      margin: 0 0 1rem;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      line-height: 1.08;
+    }
+
+    h1 {
+      max-width: 17em;
+      margin: 0;
+      font-size: clamp(2.3rem, 5.8vw, 4.55rem);
+      letter-spacing: -0.04em;
+      overflow-wrap: break-word;
+      text-wrap: balance;
+    }
+
+    .authors {
+      margin: 1.25rem 0 0;
+      font-weight: 600;
+    }
+
+    .summary {
+      max-width: 43rem;
+      margin: 0.7rem 0 1.6rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--accent);
+      border-radius: 0.4rem;
+      color: var(--accent);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .button-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .button:hover {
+      background: #e3efeb;
+    }
+
+    .button-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .button:focus-visible {
+      outline: 2px solid var(--accent-dark);
+      outline-offset: 4px;
+    }
+
+    figure {
+      margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 0.4rem;
+      background: white;
+    }
+
+    figcaption {
+      margin-top: 0.65rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .experiments {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.5rem, 5vw, 3rem);
+      margin-top: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    .experiments section {
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .experiments h2 {
+      margin: 0;
+      font-size: clamp(1.65rem, 3vw, 2.1rem);
+    }
+
+    .experiments p {
+      margin: 0.7rem 0 0;
+      color: var(--muted);
+    }
+
+    .experiments strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 40rem) {
+      .experiments {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="venue">Australasian Conference on Robotics and Automation · 2026</p>
+      <h1>Demonstration-Free Skill Composition for Navigation and Manipulation</h1>
+      <p class="authors">Madeleine Nouri, Gelareh Mohammadi, and Francisco Cruz</p>
+      <p class="summary">We study how separately trained reinforcement learning skills can be combined and reused to solve longer tasks without expert demonstrations.</p>
+      <div class="actions">
+        <a class="button button-primary" href="https://github.com/madeleinenouri/acra-skill-composition/tree/main/hrl">View code on GitHub</a>
+        <a class="button" href="https://github.com/madeleinenouri/acra-skill-composition#train-the-robosuite-manipulation-chain">Training instructions</a>
+      </div>
+    </header>
+
+    <figure>
+      <img src="assets/pick-and-lift.png" width="1224" height="440" alt="Three simulation frames show a Panda arm approaching a red cube, grasping it, and lifting it off the table.">
+      <figcaption>Reach → Grasp → Lift in robosuite</figcaption>
+    </figure>
+
+    <div class="experiments">
+      <section aria-labelledby="navigation">
+        <h2 id="navigation">MiniGrid navigation</h2>
+        <p>A manually specified plan combines the learned GoTo and CrossDoor skills. Across 10 unseen FourRooms layouts, the chain reached <strong>55.5% mean success</strong>, compared with 2.0% for flat DQN with doorway coordinates.</p>
+      </section>
+      <section aria-labelledby="manipulation">
+        <h2 id="manipulation">Robosuite manipulation</h2>
+        <p>Reach, Grasp, and Lift achieved <strong>85.8% success</strong> across 450 trials. Reusing the three policies and training an additional Place skill achieved <strong>71.6% success</strong> on cube stacking.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
